@@ -4,6 +4,17 @@
 
 当前可用功能：ESP32-C6 生成三维仿真坐标，每 200 ms（目标 5 Hz）通过 Wi-Fi UDP 发送；电脑窗口显示坐标、平面轨迹、高度变化及接收统计，并支持 CSV 记录。坐标明确标记为 `simulated=true`，不是实际定位结果。当前协议不包含飞行控制命令。
 
+## 获取代码
+
+独立仓库：[Lin-030425/power-deck-platform](https://github.com/Lin-030425/power-deck-platform)。这是私有仓库，需要登录拥有访问权限的 GitHub 账号。
+
+在仓库网页选择 **Code → Download ZIP**，下载后完整解压，再用 VS Code 打开对应目录。也可以使用已配置 GitHub SSH 登录的电脑克隆：
+
+```bash
+git clone git@github.com:Lin-030425/power-deck-platform.git
+cd power-deck-platform
+```
+
 ## 仓库结构
 
 ```text
@@ -82,9 +93,9 @@ python3 -m unittest discover -s tests -v
 
 ## 本地配置与分发
 
-- 当前工作目录保留了一份被忽略的本机 Wi-Fi 配置，保持现有网络设置；Git 历史和分发 ZIP 都不包含这份配置。新机器使用示例文件填写自己的网络。
+- 实际 Wi-Fi 配置放在被 Git 忽略的 `deck_config.local.h` 中，Git 历史和分发 ZIP 不包含这份配置。新机器使用示例文件填写自己的网络；已有本地配置时不要用示例覆盖。
 - 构建目录、个人 SDK 路径、实际串口号、录制 CSV、日志及系统缓存不放入版本库。
 - `sdkconfig` 保留当前固件可复现的芯片与构建设置；`sdkconfig.old` 和 `build/` 被忽略。
-- 这个目录是本地 Git 仓库，未设置远端、未推送。目录里的 `.git` 保存提交历史；源码 ZIP 用于拷贝和初始化另一个仓库，不包含 `.git`。
+- 克隆仓库会保留 `.git` 提交历史和远程地址；通过网页下载的源码 ZIP 不包含 `.git`，适合直接解压使用。
 
 固件基于 [Lin-030425/apollo-power-deck](https://github.com/Lin-030425/apollo-power-deck) 的提交 `6f46e9d8723cf89939031b1e0e1158f605de2d84`，结合当前使用的坐标发送和窗口代码整理。保留的旧功耗/深度驱动仍在固件中；原 Apollo STM32 工程和 CSI 图像 GUI 没有导入本仓库。来源与许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
